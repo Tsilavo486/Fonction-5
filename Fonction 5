@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+float f5(float x) {
+    return log(x + 1);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        printf("Veuillez entrer la valeur de x\n");
+        return 1;
+    }
+
+    float x = atof(argv[1]);
+
+    if (x <= -1) {
+        printf("f(%.0f) est indefinie (x+1 doit etre > 0)\n", x);
+    } else {
+        float resultat = f5(x);
+        printf("f(%.0f) = %.4f\n", x, resultat);
+    }
+
+    return 0;
+}
